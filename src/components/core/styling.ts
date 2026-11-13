@@ -1,15 +1,11 @@
 import type { CSSProperties } from 'react';
-import { Align, Justify, TextTone, type Space } from './enums';
+import { Align, Justify, type Space } from './enums';
+import { fontWeightToken, spaceToken, textSizeToken, textToneColor } from './tokens';
 import type { SpacingProps, TextStyleProps } from './types';
 
 /** Joins class names, skipping falsy values. */
 export function combine(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(' ');
-}
-
-/** CSS value for a spacing step, e.g. `var(--space-4)`. */
-export function spaceVar(step: Space): string {
-  return `var(--space-${step})`;
 }
 
 const SPACING_KEYS = [
@@ -31,7 +27,7 @@ const SPACING_KEYS = [
 
 function firstSpace(...values: Array<Space | undefined>): string | undefined {
   const value = values.find((v) => v !== undefined);
-  return value === undefined ? undefined : spaceVar(value);
+  return value === undefined ? undefined : spaceToken[value];
 }
 
 /** Converts spacing props into inline styles. The most specific prop wins (`pt` > `py` > `p`). */
@@ -72,22 +68,11 @@ export const justifyValue: Record<Justify, CSSProperties['justifyContent']> = {
   [Justify.Between]: 'space-between',
 };
 
-export const textToneColor: Record<TextTone, string | undefined> = {
-  [TextTone.Default]: 'var(--color-text)',
-  [TextTone.Muted]: 'var(--color-text-muted)',
-  [TextTone.Primary]: 'var(--color-primary)',
-  [TextTone.Info]: 'var(--color-info)',
-  [TextTone.Success]: 'var(--color-success)',
-  [TextTone.Warning]: 'var(--color-warning)',
-  [TextTone.Danger]: 'var(--color-danger)',
-  [TextTone.Inherit]: undefined,
-};
-
 /** Converts typography props into inline styles. Unset props inherit from the parent. */
 export function textStyle({ size, weight, tone, align }: TextStyleProps): CSSProperties {
   return {
-    fontSize: size && `var(--text-${size})`,
-    fontWeight: weight && `var(--weight-${weight})`,
+    fontSize: size && textSizeToken[size],
+    fontWeight: weight && fontWeightToken[weight],
     color: tone && textToneColor[tone],
     textAlign: align,
   };

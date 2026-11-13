@@ -11,6 +11,7 @@ import {
   Justify,
   Radius,
   Space,
+  spaceToken,
   Stack,
   Text,
   TextSize,
@@ -40,7 +41,7 @@ export function LayoutPage() {
                 radius={Radius.Sm}
                 style={{
                   height: '1rem',
-                  width: `var(--space-${step})`,
+                  width: spaceToken[step],
                   background: 'var(--color-primary)',
                 }}
               />

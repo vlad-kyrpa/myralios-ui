@@ -5,7 +5,7 @@ import {
   Justify,
   justifyValue,
   Space,
-  spaceVar,
+  spaceToken,
   splitSpacing,
   type FlexAlignProps,
   type GapProps,
@@ -39,7 +39,7 @@ export function Stack<E extends ElementType = 'div'>(props: StackProps<E>) {
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: spaceVar(gap),
+        gap: spaceToken[gap],
         alignItems: alignValue[align],
         justifyContent: justifyValue[justify],
         ...spacing,

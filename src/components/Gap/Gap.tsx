@@ -1,4 +1,4 @@
-import { Axis, spaceVar, type OrientationProps, type Space } from '../core';
+import { Axis, spaceToken, type OrientationProps, type Space } from '../core';
 
 /** `orientation`: `Vertical` (default) adds height, `Horizontal` adds width. */
 export type GapSizeProps = OrientationProps & {
@@ -11,7 +11,7 @@ export type GapSizeProps = OrientationProps & {
  * Escape hatch: prefer the `gap` prop of Stack / Inline / Grid for regular spacing.
  */
 export function Gap({ size, orientation = Axis.Vertical }: GapSizeProps) {
-  const length = spaceVar(size);
+  const length = spaceToken[size];
   return (
     <div
       aria-hidden

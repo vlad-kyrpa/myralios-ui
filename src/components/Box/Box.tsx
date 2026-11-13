@@ -1,6 +1,7 @@
 import type { ElementType } from 'react';
 import {
   Radius,
+  radiusToken,
   splitSpacing,
   type PolymorphicInternalProps,
   type PolymorphicProps,
@@ -50,7 +51,7 @@ export function Box<E extends ElementType = 'div'>(props: BoxProps<E>) {
         ...spacing,
         background: surfaceColor[surface],
         border: bordered ? 'var(--border-width) solid var(--color-border)' : undefined,
-        borderRadius: radius === Radius.None ? undefined : `var(--radius-${radius})`,
+        borderRadius: radiusToken[radius],
         ...style,
       }}
       {...native}

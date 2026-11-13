@@ -1,4 +1,4 @@
-import { Axis, Space, spaceVar, type OrientationProps } from '../core';
+import { Axis, Space, spaceToken, type OrientationProps } from '../core';
 
 /** `orientation`: `Horizontal` (default) draws a line across, `Vertical` a line down (use inside Inline). */
 export type DividerProps = OrientationProps & {
@@ -9,7 +9,7 @@ export type DividerProps = OrientationProps & {
 /** Separator line between content. Stretches to fill its container along its axis. */
 export function Divider({ orientation = Axis.Horizontal, space = Space.S0 }: DividerProps) {
   const line = 'var(--border-width) solid var(--color-border)';
-  const margin = spaceVar(space);
+  const margin = spaceToken[space];
 
   if (orientation === Axis.Vertical) {
     return (

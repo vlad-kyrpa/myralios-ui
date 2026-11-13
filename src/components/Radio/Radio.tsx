@@ -5,7 +5,7 @@ import {
   compound,
   combine,
   Space,
-  spaceVar,
+  spaceToken,
   useFieldControl,
   type ChoiceLabelProps,
   type DisabledProps,
@@ -89,7 +89,7 @@ function RadioGroup({
           display: 'flex',
           flexDirection: orientation === Axis.Vertical ? 'column' : 'row',
           flexWrap: 'wrap',
-          gap: spaceVar(gap),
+          gap: spaceToken[gap],
           ...style,
         }}
         {...rest}

@@ -1,7 +1,7 @@
 import type { ElementType } from 'react';
 import {
   Space,
-  spaceVar,
+  spaceToken,
   splitSpacing,
   type GapProps,
   type PolymorphicInternalProps,
@@ -41,7 +41,7 @@ export function Grid<E extends ElementType = 'div'>(props: GridProps<E>) {
       style={{
         display: 'grid',
         gridTemplateColumns: template,
-        gap: spaceVar(gap),
+        gap: spaceToken[gap],
         ...spacing,
         ...style,
       }}

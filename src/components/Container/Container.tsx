@@ -15,6 +15,14 @@ export enum ContainerSize {
   Full = 'full',
 }
 
+/** `Full` maps to `undefined`: no max width. */
+const containerWidth: Record<ContainerSize, string | undefined> = {
+  [ContainerSize.Sm]: 'var(--container-sm)',
+  [ContainerSize.Md]: 'var(--container-md)',
+  [ContainerSize.Lg]: 'var(--container-lg)',
+  [ContainerSize.Full]: undefined,
+};
+
 export type ContainerOwnProps = SpacingProps & {
   size?: ContainerSize;
 };
@@ -37,7 +45,7 @@ export function Container<E extends ElementType = 'div'>(props: ContainerProps<E
     <Component
       style={{
         width: '100%',
-        maxWidth: size === ContainerSize.Full ? undefined : `var(--container-${size})`,
+        maxWidth: containerWidth[size],
         ...spacing,
         marginLeft: spacing.marginLeft ?? 'auto',
         marginRight: spacing.marginRight ?? 'auto',

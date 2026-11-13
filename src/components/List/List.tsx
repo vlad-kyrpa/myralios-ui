@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef, ElementType } from 'react';
-import { compound, combine, Space, spaceVar, type GapProps, type SlotProps } from '../core';
+import { compound, combine, Space, spaceToken, type GapProps, type SlotProps } from '../core';
 import styles from './List.module.css';
 
 export type ListProps = ComponentPropsWithRef<'ul'> &
@@ -24,7 +24,7 @@ function ListRoot({
     <Tag
       role="list"
       className={combine(styles.list, divided && styles.divided, className)}
-      style={{ gap: spaceVar(gap), ...style }}
+      style={{ gap: spaceToken[gap], ...style }}
       {...rest}
     />
   );
