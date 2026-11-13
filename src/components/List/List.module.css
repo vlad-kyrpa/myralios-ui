@@ -1,0 +1,34 @@
+/* Myralios UI — List. Requires styles/tokens.css. */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.divided > .item {
+  padding-block: var(--space-3);
+}
+
+.divided > .item + .item {
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.slot {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}

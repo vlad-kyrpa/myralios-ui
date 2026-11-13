@@ -1,0 +1,50 @@
+/* Myralios UI — Radio. Requires styles/tokens.css and core/choice.module.css. */
+
+.radio {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: calc((1lh - 1.125rem) / 2) 0 0;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  cursor: inherit;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.radio::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-on-accent);
+  transform: scale(0);
+  transition: transform var(--duration-fast) ease;
+}
+
+.radio:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.radio:checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.radio:checked::before {
+  transform: scale(1);
+}
+
+.radio:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.invalid {
+  border-color: var(--color-danger);
+}

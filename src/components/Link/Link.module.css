@@ -1,0 +1,13 @@
+/* Myralios UI — Link. Requires styles/tokens.css. */
+
+.link {
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.always,
+.hover:hover {
+  text-decoration: underline;
+}

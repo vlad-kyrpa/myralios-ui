@@ -1,0 +1,96 @@
+/* Myralios UI — Select. Requires styles/tokens.css and core/control.module.css. */
+
+/* `span.` / `.wrapper >` raise specificity above control.module.css, whatever the load order. */
+span.wrapper {
+  position: relative;
+  padding-inline: 0;
+}
+
+.wrapper > .select {
+  appearance: none;
+  padding-inline: var(--space-3) calc(var(--space-3) + 1.25rem);
+  cursor: pointer;
+}
+
+/* Placeholder option selected → muted text, like other inputs' placeholders */
+.wrapper:has(option[value='']:checked) > .select {
+  color: var(--color-text-muted);
+}
+
+.select option {
+  color: var(--color-text);
+}
+
+.chevron {
+  position: absolute;
+  right: var(--space-3);
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: transform var(--duration-fast) ease;
+}
+
+/* ---------- Styled dropdown list (customizable select) ----------
+ * Browsers that support `appearance: base-select` render the open list with the styles below.
+ * Others keep their native list; the closed control looks the same everywhere.
+ */
+@supports (appearance: base-select) {
+  .wrapper > .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+
+  .wrapper > .select {
+    display: flex;
+    align-items: center;
+    border: 0;
+    background: transparent;
+  }
+
+  /* We draw our own chevron */
+  .select::picker-icon {
+    display: none;
+  }
+
+  .wrapper:has(.select:open) .chevron {
+    transform: rotate(180deg);
+  }
+
+  .select::picker(select) {
+    margin-block: var(--space-1);
+    padding: var(--space-1);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: var(--shadow-md);
+  }
+
+  .select option {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .select option::checkmark {
+    display: none;
+  }
+
+  .select option:hover,
+  .select option:focus-visible {
+    background: var(--color-surface);
+    outline: none;
+  }
+
+  .select option:checked {
+    background: var(--color-primary-subtle);
+    color: var(--color-primary);
+    font-weight: var(--weight-medium);
+  }
+
+  .select option:disabled {
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+}

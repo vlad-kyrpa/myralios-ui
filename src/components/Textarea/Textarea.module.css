@@ -1,0 +1,21 @@
+/* Myralios UI — Textarea. Requires styles/tokens.css and core/control.module.css. */
+
+.textarea {
+  display: block;
+  padding-block: var(--space-2);
+  line-height: var(--leading-normal);
+  resize: vertical;
+}
+
+.textarea:focus-visible {
+  outline: none;
+}
+
+.textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.autoResize {
+  resize: none;
+  overflow: hidden;
+}

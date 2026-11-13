@@ -1,0 +1,34 @@
+/*
+ * Tone classes: set --tone-color and --tone-subtle for a component to use.
+ * Applied together with the component's own class, e.g. cx(styles.badge, tone[Tone.Success]).
+ */
+
+.neutral {
+  --tone-color: var(--color-text-muted);
+  --tone-subtle: var(--color-surface);
+}
+
+.primary {
+  --tone-color: var(--color-primary);
+  --tone-subtle: var(--color-primary-subtle);
+}
+
+.info {
+  --tone-color: var(--color-info);
+  --tone-subtle: var(--color-info-subtle);
+}
+
+.success {
+  --tone-color: var(--color-success);
+  --tone-subtle: var(--color-success-subtle);
+}
+
+.warning {
+  --tone-color: var(--color-warning);
+  --tone-subtle: var(--color-warning-subtle);
+}
+
+.danger {
+  --tone-color: var(--color-danger);
+  --tone-subtle: var(--color-danger-subtle);
+}
