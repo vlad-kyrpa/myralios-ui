@@ -35,8 +35,17 @@ function clampStyle(truncate: boolean, lines: number | undefined): CSSProperties
  * Renders a `p` by default; use `as="span"` for inline text.
  */
 export function Text<E extends ElementType = 'p'>(props: TextProps<E>) {
-  const { as, size, weight, tone, align, truncate = false, lines, style, ...native } =
-    props as PolymorphicInternalProps<TextOwnProps>;
+  const {
+    as,
+    size,
+    weight,
+    tone,
+    align,
+    truncate = false,
+    lines,
+    style,
+    ...native
+  } = props as PolymorphicInternalProps<TextOwnProps>;
   const Component: ElementType = as ?? 'p';
 
   return (

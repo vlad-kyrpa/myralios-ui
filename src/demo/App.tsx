@@ -29,10 +29,18 @@ type Page = {
 };
 
 const pages: Page[] = [
-  { title: 'Layout', components: 'Box · Stack · Inline · Grid · Container · Gap · Divider', Component: LayoutPage },
+  {
+    title: 'Layout',
+    components: 'Box · Stack · Inline · Grid · Container · Gap · Divider',
+    Component: LayoutPage,
+  },
   { title: 'Typography', components: 'Heading · Text · Link', Component: TypographyPage },
   { title: 'Actions', components: 'Button · IconButton', Component: ActionsPage },
-  { title: 'Forms', components: 'Field · Input · Textarea · Select · Checkbox · Radio · Switch', Component: FormsPage },
+  {
+    title: 'Forms',
+    components: 'Field · Input · Textarea · Select · Checkbox · Radio · Switch',
+    Component: FormsPage,
+  },
   { title: 'Data display', components: 'List · Badge · Icon', Component: DataDisplayPage },
   { title: 'Feedback', components: 'Alert · Spinner · Skeleton', Component: FeedbackPage },
 ];
@@ -88,7 +96,11 @@ export default function App() {
           </Stack>
 
           <Field label="Theme">
-            <Select size={Size.Sm} value={theme} onChange={(e) => setTheme(e.target.value as Theme)}>
+            <Select
+              size={Size.Sm}
+              value={theme}
+              onChange={(e) => setTheme(e.target.value as Theme)}
+            >
               <option value="system">System</option>
               <option value="light">Light</option>
               <option value="dark">Dark</option>

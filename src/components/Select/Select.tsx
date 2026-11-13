@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef } from 'react';
 import control from '../core/control.module.css';
-import { cx, Size, useFieldControl, type FormControlProps } from '../core';
+import { combine, Size, useFieldControl, type FormControlProps } from '../core';
 import styles from './Select.module.css';
 
 export type SelectProps = Omit<ComponentPropsWithRef<'select'>, 'size'> &
@@ -29,11 +29,12 @@ export function Select({
   ...rest
 }: SelectProps) {
   const field = useFieldControl({ id, invalid, required, disabled, describedBy });
-  const showPlaceholderByDefault = placeholder !== undefined && value === undefined && defaultValue === undefined;
+  const showPlaceholderByDefault =
+    placeholder !== undefined && value === undefined && defaultValue === undefined;
 
   return (
     <span
-      className={cx(
+      className={combine(
         control.control,
         control[size],
         styles.wrapper,
@@ -50,7 +51,7 @@ export function Select({
         disabled={field.disabled}
         aria-invalid={field.invalid || undefined}
         aria-describedby={field.describedBy}
-        className={cx(control.input, styles.select)}
+        className={combine(control.input, styles.select)}
         {...rest}
       >
         {placeholder !== undefined && (
@@ -61,7 +62,14 @@ export function Select({
         {children}
       </select>
       <svg className={styles.chevron} viewBox="0 0 16 16" aria-hidden>
-        <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M4 6l4 4 4-4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </span>
   );

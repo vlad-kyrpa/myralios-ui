@@ -1,6 +1,6 @@
 import { useId, type ComponentPropsWithRef } from 'react';
 import choice from '../core/choice.module.css';
-import { cx, useFieldControl, type ChoiceLabelProps, type InvalidProps } from '../core';
+import { combine, useFieldControl, type ChoiceLabelProps, type InvalidProps } from '../core';
 import styles from './Checkbox.module.css';
 
 export type CheckboxProps = Omit<ComponentPropsWithRef<'input'>, 'type' | 'size'> &
@@ -32,7 +32,7 @@ export function Checkbox({
   });
 
   return (
-    <label className={cx(choice.root, className)}>
+    <label className={combine(choice.root, className)}>
       <input
         type="checkbox"
         id={field.id}
@@ -40,7 +40,7 @@ export function Checkbox({
         disabled={field.disabled}
         aria-invalid={field.invalid || undefined}
         aria-describedby={field.describedBy}
-        className={cx(styles.checkbox, field.invalid && styles.invalid)}
+        className={combine(styles.checkbox, field.invalid && styles.invalid)}
         {...rest}
       />
       {(label || description) && (

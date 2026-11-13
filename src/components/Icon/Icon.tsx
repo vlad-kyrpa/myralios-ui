@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef } from 'react';
 import {
-  cx,
+  combine,
   Size,
   textToneColor,
   type AccessibleLabelProps,
@@ -27,7 +27,7 @@ export function Icon({ size = Size.Md, tone, label, className, style, ...rest }:
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      className={cx(styles.icon, styles[size], className)}
+      className={combine(styles.icon, styles[size], className)}
       style={{ color: tone && textToneColor[tone], ...style }}
       {...rest}
     />

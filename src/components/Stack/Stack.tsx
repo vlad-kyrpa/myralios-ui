@@ -24,7 +24,14 @@ export type StackProps<E extends ElementType = 'div'> = PolymorphicProps<E, Stac
  */
 export function Stack<E extends ElementType = 'div'>(props: StackProps<E>) {
   const [spacing, rest] = splitSpacing(props as PolymorphicInternalProps<StackOwnProps>);
-  const { as, gap = Space.S4, align = Align.Stretch, justify = Justify.Start, style, ...native } = rest;
+  const {
+    as,
+    gap = Space.S4,
+    align = Align.Stretch,
+    justify = Justify.Start,
+    style,
+    ...native
+  } = rest;
   const Component: ElementType = as ?? 'div';
 
   return (

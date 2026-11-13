@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef } from 'react';
 import tone from '../core/tone.module.css';
-import { cx, Size, Tone, type SizeProps, type ToneProps } from '../core';
+import { combine, Size, Tone, type SizeProps, type ToneProps } from '../core';
 import styles from './Badge.module.css';
 
 /** Fill style of a Badge. */
@@ -26,7 +26,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={cx(styles.badge, tone[toneValue], styles[variant], styles[size], className)}
+      className={combine(styles.badge, tone[toneValue], styles[variant], styles[size], className)}
       {...rest}
     />
   );

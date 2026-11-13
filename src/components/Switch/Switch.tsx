@@ -1,6 +1,6 @@
 import { useId, type ComponentPropsWithRef } from 'react';
 import choice from '../core/choice.module.css';
-import { cx, useFieldControl, type ChoiceLabelProps } from '../core';
+import { combine, useFieldControl, type ChoiceLabelProps } from '../core';
 import styles from './Switch.module.css';
 
 export type SwitchProps = Omit<ComponentPropsWithRef<'input'>, 'type' | 'size'> & ChoiceLabelProps;
@@ -26,7 +26,7 @@ export function Switch({
   });
 
   return (
-    <label className={cx(choice.root, className)}>
+    <label className={combine(choice.root, className)}>
       <input
         type="checkbox"
         role="switch"

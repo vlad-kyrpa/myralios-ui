@@ -1,4 +1,4 @@
-import { cx, type ClassNameProps } from '../core';
+import { combine, type ClassNameProps } from '../core';
 import styles from './Skeleton.module.css';
 
 /** Shape of a Skeleton placeholder. */
@@ -34,18 +34,26 @@ export function Skeleton({
 }: SkeletonProps) {
   const blockWidth = width ?? (shape === SkeletonShape.Circle ? height : '100%');
   const block = (key: number, w: string) => (
-    <span key={key} className={cx(styles.skeleton, styles[shape])} style={{ width: w, height }} />
+    <span
+      key={key}
+      className={combine(styles.skeleton, styles[shape])}
+      style={{ width: w, height }}
+    />
   );
 
   if (shape === SkeletonShape.Text && lines > 1) {
     return (
-      <span aria-hidden className={cx(styles.lines, className)} style={{ width: blockWidth }}>
+      <span aria-hidden className={combine(styles.lines, className)} style={{ width: blockWidth }}>
         {Array.from({ length: lines }, (_, i) => block(i, i === lines - 1 ? '60%' : '100%'))}
       </span>
     );
   }
 
   return (
-    <span aria-hidden className={cx(styles.skeleton, styles[shape], className)} style={{ width: blockWidth, height }} />
+    <span
+      aria-hidden
+      className={combine(styles.skeleton, styles[shape], className)}
+      style={{ width: blockWidth, height }}
+    />
   );
 }

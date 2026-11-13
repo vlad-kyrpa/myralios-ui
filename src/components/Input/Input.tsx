@@ -1,9 +1,11 @@
 import type { ComponentPropsWithRef } from 'react';
 import control from '../core/control.module.css';
-import { cx, Size, useFieldControl, type FormControlProps, type SlotProps } from '../core';
+import { combine, Size, useFieldControl, type FormControlProps, type SlotProps } from '../core';
 
 /** `leading` / `trailing` sit inside the field, e.g. a search Icon or a unit like "USD". */
-export type InputProps = Omit<ComponentPropsWithRef<'input'>, 'size'> & FormControlProps & SlotProps;
+export type InputProps = Omit<ComponentPropsWithRef<'input'>, 'size'> &
+  FormControlProps &
+  SlotProps;
 
 /**
  * Single-line text input with sizes, invalid state and optional leading / trailing content.
@@ -26,7 +28,7 @@ export function Input({
 
   return (
     <span
-      className={cx(
+      className={combine(
         control.control,
         control[size],
         field.invalid && control.invalid,

@@ -34,7 +34,14 @@ export type BoxProps<E extends ElementType = 'div'> = PolymorphicProps<E, BoxOwn
  */
 export function Box<E extends ElementType = 'div'>(props: BoxProps<E>) {
   const [spacing, rest] = splitSpacing(props as PolymorphicInternalProps<BoxOwnProps>);
-  const { as, surface = BoxSurface.None, bordered = false, radius = Radius.None, style, ...native } = rest;
+  const {
+    as,
+    surface = BoxSurface.None,
+    bordered = false,
+    radius = Radius.None,
+    style,
+    ...native
+  } = rest;
   const Component: ElementType = as ?? 'div';
 
   return (

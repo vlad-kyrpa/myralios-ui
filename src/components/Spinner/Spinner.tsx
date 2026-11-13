@@ -1,6 +1,6 @@
 import a11y from '../core/a11y.module.css';
 import {
-  cx,
+  combine,
   Size,
   type AccessibleLabelProps,
   type ClassNameProps,
@@ -14,7 +14,7 @@ export type SpinnerProps = SizeProps & AccessibleLabelProps & ClassNameProps;
 /** Loading indicator. Uses the current text color. */
 export function Spinner({ size = Size.Md, label = 'Loading', className }: SpinnerProps) {
   return (
-    <span role="status" className={cx(styles.spinner, styles[size], className)}>
+    <span role="status" className={combine(styles.spinner, styles[size], className)}>
       <span className={a11y.visuallyHidden}>{label}</span>
     </span>
   );

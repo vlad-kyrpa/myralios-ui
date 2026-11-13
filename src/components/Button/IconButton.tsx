@@ -1,4 +1,4 @@
-import { cx, type AccessibleLabelProps, type IconSlotProps } from '../core';
+import { combine, type AccessibleLabelProps, type IconSlotProps } from '../core';
 import { Button, type ButtonProps } from './Button';
 import styles from './Button.module.css';
 
@@ -16,7 +16,7 @@ export function IconButton({ icon, label, className, title, ...rest }: IconButto
     <Button
       aria-label={label}
       title={title ?? label}
-      className={cx(styles.iconOnly, className)}
+      className={combine(styles.iconOnly, className)}
       {...rest}
     >
       {icon}

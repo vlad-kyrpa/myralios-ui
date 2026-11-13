@@ -31,7 +31,10 @@ export function FormsPage() {
 
   return (
     <Stack gap={Space.S8}>
-      <DemoSection title="Composed form" description="Field wires label, hint and error to any control. No ids written by hand.">
+      <DemoSection
+        title="Composed form"
+        description="Field wires label, hint and error to any control. No ids written by hand."
+      >
         <Stack gap={Space.S5} style={{ maxWidth: '28rem' }}>
           <Field label="Email" hint="We never share it." error={emailError} required>
             <Input
@@ -39,7 +42,11 @@ export function FormsPage() {
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              leading={<Icon size={Size.Sm}><MailIcon /></Icon>}
+              leading={
+                <Icon size={Size.Sm}>
+                  <MailIcon />
+                </Icon>
+              }
             />
           </Field>
           <Field label="Country">
@@ -69,8 +76,24 @@ export function FormsPage() {
       <DemoSection title="Input sizes and slots">
         <Stack gap={Space.S3} style={{ maxWidth: '28rem' }}>
           <Input size={Size.Sm} placeholder="Small" />
-          <Input size={Size.Md} placeholder="Medium" leading={<Icon size={Size.Sm}><SearchIcon /></Icon>} />
-          <Input size={Size.Lg} placeholder="Large" trailing={<Text as="span" size={TextSize.Sm} tone={TextTone.Muted}>USD</Text>} />
+          <Input
+            size={Size.Md}
+            placeholder="Medium"
+            leading={
+              <Icon size={Size.Sm}>
+                <SearchIcon />
+              </Icon>
+            }
+          />
+          <Input
+            size={Size.Lg}
+            placeholder="Large"
+            trailing={
+              <Text as="span" size={TextSize.Sm} tone={TextTone.Muted}>
+                USD
+              </Text>
+            }
+          />
           <Input placeholder="Invalid" invalid />
           <Input placeholder="Disabled" disabled />
         </Stack>

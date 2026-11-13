@@ -20,7 +20,10 @@ const lorem =
 export function TypographyPage() {
   return (
     <Stack gap={Space.S8}>
-      <DemoSection title="Heading" description="Heading.H1 … Heading.H6. Visual size follows the level unless size is set.">
+      <DemoSection
+        title="Heading"
+        description="Heading.H1 … Heading.H6. Visual size follows the level unless size is set."
+      >
         <Stack gap={Space.S3}>
           <Heading.H1>Heading 1</Heading.H1>
           <Heading.H2>Heading 2</Heading.H2>
@@ -72,7 +75,10 @@ export function TypographyPage() {
         </Stack>
       </DemoSection>
 
-      <DemoSection title="Link" description="Underline on hover by default. Use as={RouterLink} for client-side routing.">
+      <DemoSection
+        title="Link"
+        description="Underline on hover by default. Use as={RouterLink} for client-side routing."
+      >
         <Inline gap={Space.S6}>
           <Link href="#">Default link</Link>
           <Link href="#" underline={LinkUnderline.Always}>

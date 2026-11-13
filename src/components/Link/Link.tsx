@@ -1,6 +1,6 @@
 import type { ElementType } from 'react';
 import {
-  cx,
+  combine,
   TextTone,
   textStyle,
   type PolymorphicInternalProps,
@@ -45,7 +45,7 @@ export function Link<E extends ElementType = 'a'>(props: LinkProps<E>) {
 
   return (
     <Component
-      className={cx(styles.link, styles[underline], className)}
+      className={combine(styles.link, styles[underline], className)}
       style={{ ...textStyle({ size, weight, tone, align }), ...style }}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       {...native}

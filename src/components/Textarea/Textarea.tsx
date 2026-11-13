@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, type ComponentPropsWithRef } from 'react';
 import control from '../core/control.module.css';
-import { cx, mergeRefs, Size, useFieldControl, type FormControlProps } from '../core';
+import { combine, mergeRefs, Size, useFieldControl, type FormControlProps } from '../core';
 import styles from './Textarea.module.css';
 
 export type TextareaProps = ComponentPropsWithRef<'textarea'> &
@@ -56,7 +56,7 @@ export function Textarea({
         resize();
         onInput?.(event);
       }}
-      className={cx(
+      className={combine(
         control.control,
         control[size],
         styles.textarea,

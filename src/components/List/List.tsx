@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef, ElementType } from 'react';
-import { compound, cx, Space, spaceVar, type GapProps, type SlotProps } from '../core';
+import { compound, combine, Space, spaceVar, type GapProps, type SlotProps } from '../core';
 import styles from './List.module.css';
 
 export type ListProps = ComponentPropsWithRef<'ul'> &
@@ -23,7 +23,7 @@ function ListRoot({
   return (
     <Tag
       role="list"
-      className={cx(styles.list, divided && styles.divided, className)}
+      className={combine(styles.list, divided && styles.divided, className)}
       style={{ gap: spaceVar(gap), ...style }}
       {...rest}
     />
@@ -36,7 +36,7 @@ export type ListItemProps = ComponentPropsWithRef<'li'> & SlotProps;
 /** One row of a List, with optional leading and trailing content. */
 function ListItem({ leading, trailing, className, children, ...rest }: ListItemProps) {
   return (
-    <li className={cx(styles.item, className)} {...rest}>
+    <li className={combine(styles.item, className)} {...rest}>
       {leading && <span className={styles.slot}>{leading}</span>}
       <div className={styles.content}>{children}</div>
       {trailing && <span className={styles.slot}>{trailing}</span>}

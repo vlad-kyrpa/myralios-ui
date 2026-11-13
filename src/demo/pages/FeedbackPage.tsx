@@ -24,25 +24,55 @@ export function FeedbackPage() {
 
   return (
     <Stack gap={Space.S8}>
-      <DemoSection title="Alert" description="Tones, optional title, icon, action and dismiss button.">
+      <DemoSection
+        title="Alert"
+        description="Tones, optional title, icon, action and dismiss button."
+      >
         <Stack gap={Space.S3}>
-          <Alert tone={Tone.Info} icon={<Icon><InfoIcon /></Icon>} title="Heads up">
+          <Alert
+            tone={Tone.Info}
+            icon={
+              <Icon>
+                <InfoIcon />
+              </Icon>
+            }
+            title="Heads up"
+          >
             A new version is available.
           </Alert>
-          <Alert tone={Tone.Success} icon={<Icon><CheckIcon /></Icon>}>
+          <Alert
+            tone={Tone.Success}
+            icon={
+              <Icon>
+                <CheckIcon />
+              </Icon>
+            }
+          >
             Your changes have been saved.
           </Alert>
           <Alert
             tone={Tone.Warning}
-            icon={<Icon><WarningIcon /></Icon>}
+            icon={
+              <Icon>
+                <WarningIcon />
+              </Icon>
+            }
             title="Storage almost full"
-            action={<Button size={Size.Sm} variant={ButtonVariant.Secondary}>Upgrade plan</Button>}
+            action={
+              <Button size={Size.Sm} variant={ButtonVariant.Secondary}>
+                Upgrade plan
+              </Button>
+            }
           >
             You have used 90% of your storage.
           </Alert>
           {dismissed ? (
             <Inline>
-              <Button size={Size.Sm} variant={ButtonVariant.Ghost} onClick={() => setDismissed(false)}>
+              <Button
+                size={Size.Sm}
+                variant={ButtonVariant.Ghost}
+                onClick={() => setDismissed(false)}
+              >
                 Show dismissed alert again
               </Button>
             </Inline>

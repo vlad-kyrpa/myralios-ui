@@ -26,12 +26,14 @@ npm run dev
 
 Open http://localhost:5173. The sidebar lists one page per component group, and the theme switcher at the bottom toggles System / Light / Dark.
 
-| Script              | What it does                                  |
-| ------------------- | --------------------------------------------- |
-| `npm run dev`       | Starts the demo with hot reload               |
-| `npm run build`     | Type-checks and builds the demo into `dist/`  |
-| `npm run preview`   | Serves the built `dist/` locally              |
-| `npm run typecheck` | Type-checks only                              |
+| Script                 | What it does                                 |
+| ---------------------- | -------------------------------------------- |
+| `npm run dev`          | Starts the demo with hot reload              |
+| `npm run build`        | Type-checks and builds the demo into `dist/` |
+| `npm run preview`      | Serves the built `dist/` locally             |
+| `npm run typecheck`    | Type-checks only                             |
+| `npm run format`       | Formats all files with Prettier              |
+| `npm run format:check` | Checks formatting without changing files     |
 
 To add a component to the demo, create a page in `src/demo/pages/` and register it in the `pages` array in `src/demo/App.tsx`.
 

@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import {
-  cx,
+  combine,
   FieldContext,
   type ClassNameProps,
   type DisabledProps,
@@ -58,7 +58,7 @@ export function Field({
         disabled,
       }}
     >
-      <div className={cx(styles.field, className)}>
+      <div className={combine(styles.field, className)}>
         <label id={labelId} htmlFor={controlId} className={styles.label}>
           {label}
           {required && (

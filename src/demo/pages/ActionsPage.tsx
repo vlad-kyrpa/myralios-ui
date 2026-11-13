@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Button, ButtonVariant, Icon, IconButton, Inline, Size, Space, Stack } from '../../components';
+import {
+  Button,
+  ButtonVariant,
+  Icon,
+  IconButton,
+  Inline,
+  Size,
+  Space,
+  Stack,
+} from '../../components';
 import { DemoSection } from '../DemoSection';
 import { ArrowRightIcon, PlusIcon, SettingsIcon, TrashIcon } from '../icons';
 
@@ -33,11 +42,33 @@ export function ActionsPage() {
 
       <DemoSection title="With icons">
         <Inline gap={Space.S3}>
-          <Button leading={<Icon size={Size.Sm}><PlusIcon /></Icon>}>New item</Button>
-          <Button variant={ButtonVariant.Secondary} trailing={<Icon size={Size.Sm}><ArrowRightIcon /></Icon>}>
+          <Button
+            leading={
+              <Icon size={Size.Sm}>
+                <PlusIcon />
+              </Icon>
+            }
+          >
+            New item
+          </Button>
+          <Button
+            variant={ButtonVariant.Secondary}
+            trailing={
+              <Icon size={Size.Sm}>
+                <ArrowRightIcon />
+              </Icon>
+            }
+          >
             Continue
           </Button>
-          <Button variant={ButtonVariant.Danger} leading={<Icon size={Size.Sm}><TrashIcon /></Icon>}>
+          <Button
+            variant={ButtonVariant.Danger}
+            leading={
+              <Icon size={Size.Sm}>
+                <TrashIcon />
+              </Icon>
+            }
+          >
             Delete
           </Button>
         </Inline>
@@ -60,12 +91,48 @@ export function ActionsPage() {
         <Button fullWidth>Full width</Button>
       </DemoSection>
 
-      <DemoSection title="IconButton" description="Square, icon-only. label is required for screen readers.">
+      <DemoSection
+        title="IconButton"
+        description="Square, icon-only. label is required for screen readers."
+      >
         <Inline gap={Space.S3}>
-          <IconButton size={Size.Sm} label="Add" icon={<Icon size={Size.Sm}><PlusIcon /></Icon>} />
-          <IconButton label="Settings" variant={ButtonVariant.Secondary} icon={<Icon><SettingsIcon /></Icon>} />
-          <IconButton label="Settings" variant={ButtonVariant.Ghost} icon={<Icon><SettingsIcon /></Icon>} />
-          <IconButton size={Size.Lg} label="Delete" variant={ButtonVariant.Danger} icon={<Icon size={Size.Lg}><TrashIcon /></Icon>} />
+          <IconButton
+            size={Size.Sm}
+            label="Add"
+            icon={
+              <Icon size={Size.Sm}>
+                <PlusIcon />
+              </Icon>
+            }
+          />
+          <IconButton
+            label="Settings"
+            variant={ButtonVariant.Secondary}
+            icon={
+              <Icon>
+                <SettingsIcon />
+              </Icon>
+            }
+          />
+          <IconButton
+            label="Settings"
+            variant={ButtonVariant.Ghost}
+            icon={
+              <Icon>
+                <SettingsIcon />
+              </Icon>
+            }
+          />
+          <IconButton
+            size={Size.Lg}
+            label="Delete"
+            variant={ButtonVariant.Danger}
+            icon={
+              <Icon size={Size.Lg}>
+                <TrashIcon />
+              </Icon>
+            }
+          />
         </Inline>
       </DemoSection>
     </Stack>

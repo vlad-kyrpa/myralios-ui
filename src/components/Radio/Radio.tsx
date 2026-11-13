@@ -3,7 +3,7 @@ import choice from '../core/choice.module.css';
 import {
   Axis,
   compound,
-  cx,
+  combine,
   Space,
   spaceVar,
   useFieldControl,
@@ -121,7 +121,7 @@ function RadioItem({
   if (!group) throw new Error('Radio.Item must be used inside Radio.Group');
 
   return (
-    <label className={cx(choice.root, className)}>
+    <label className={combine(choice.root, className)}>
       <input
         type="radio"
         name={group.name}
@@ -129,7 +129,7 @@ function RadioItem({
         checked={group.value === value}
         disabled={disabled ?? group.disabled}
         aria-describedby={description ? descriptionId : undefined}
-        className={cx(styles.radio, group.invalid && styles.invalid)}
+        className={combine(styles.radio, group.invalid && styles.invalid)}
         onChange={(event) => {
           group.select(value);
           onChange?.(event);

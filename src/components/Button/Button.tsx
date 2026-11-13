@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef } from 'react';
-import { cx, Size, type SizeProps, type SlotProps } from '../core';
+import { combine, Size, type SizeProps, type SlotProps } from '../core';
 import styles from './Button.module.css';
 
 /** Visual style of a Button or IconButton. */
@@ -43,7 +43,7 @@ export function Button({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={cx(
+      className={combine(
         styles.button,
         styles[variant],
         styles[size],

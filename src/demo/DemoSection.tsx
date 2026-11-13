@@ -1,5 +1,15 @@
 import type { ReactNode } from 'react';
-import { Box, BoxSurface, Heading, Radius, Space, Stack, Text, TextSize, TextTone } from '../components';
+import {
+  Box,
+  BoxSurface,
+  Heading,
+  Radius,
+  Space,
+  Stack,
+  Text,
+  TextSize,
+  TextTone,
+} from '../components';
 
 type DemoSectionProps = {
   title: string;

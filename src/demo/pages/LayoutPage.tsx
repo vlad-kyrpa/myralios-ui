@@ -25,14 +25,25 @@ const steps = Object.values(Space).filter((v): v is Space => typeof v === 'numbe
 export function LayoutPage() {
   return (
     <Stack gap={Space.S8}>
-      <DemoSection title="Spacing scale" description="Space.S0 … Space.S12 → --space-0 … --space-12. Numeric: gap={4} works too.">
+      <DemoSection
+        title="Spacing scale"
+        description="Space.S0 … Space.S12 → --space-0 … --space-12. Numeric: gap={4} works too."
+      >
         <Stack gap={Space.S2}>
           {steps.map((step) => (
             <Inline key={step} gap={Space.S4} wrap={false}>
               <Text as="code" size={TextSize.Sm} tone={TextTone.Muted} style={{ width: '2.5rem' }}>
                 S{step}
               </Text>
-              <Box surface={BoxSurface.Muted} radius={Radius.Sm} style={{ height: '1rem', width: `var(--space-${step})`, background: 'var(--color-primary)' }} />
+              <Box
+                surface={BoxSurface.Muted}
+                radius={Radius.Sm}
+                style={{
+                  height: '1rem',
+                  width: `var(--space-${step})`,
+                  background: 'var(--color-primary)',
+                }}
+              />
             </Inline>
           ))}
         </Stack>
@@ -46,7 +57,10 @@ export function LayoutPage() {
         </Stack>
       </DemoSection>
 
-      <DemoSection title="Inline" description="Horizontal row that wraps. justify={Justify.Between} pushes items apart.">
+      <DemoSection
+        title="Inline"
+        description="Horizontal row that wraps. justify={Justify.Between} pushes items apart."
+      >
         <Stack gap={Space.S4}>
           <Inline gap={Space.S2}>
             {['Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon', 'Zeta'].map((t) => (
@@ -60,7 +74,10 @@ export function LayoutPage() {
         </Stack>
       </DemoSection>
 
-      <DemoSection title="Grid" description="Fixed columns={3}, or responsive minColumnWidth (resize the window).">
+      <DemoSection
+        title="Grid"
+        description="Fixed columns={3}, or responsive minColumnWidth (resize the window)."
+      >
         <Stack gap={Space.S6}>
           <Grid columns={3} gap={Space.S3}>
             {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -75,7 +92,10 @@ export function LayoutPage() {
         </Stack>
       </DemoSection>
 
-      <DemoSection title="Box" description="Padding, background, border and radius around one thing.">
+      <DemoSection
+        title="Box"
+        description="Padding, background, border and radius around one thing."
+      >
         <Inline gap={Space.S4}>
           <Box p={Space.S4} surface={BoxSurface.Muted} radius={Radius.Md}>
             <Text size={TextSize.Sm}>p=S4, muted</Text>
@@ -89,13 +109,19 @@ export function LayoutPage() {
         </Inline>
       </DemoSection>
 
-      <DemoSection title="Container" description="Centers content and limits width. Dashed outline added for the demo.">
+      <DemoSection
+        title="Container"
+        description="Centers content and limits width. Dashed outline added for the demo."
+      >
         <Container size={ContainerSize.Sm} style={{ outline: '1px dashed var(--color-primary)' }}>
           <Placeholder>size=Sm (max 640px), px=S4 by default</Placeholder>
         </Container>
       </DemoSection>
 
-      <DemoSection title="Gap" description="One-off extra space. Prefer the gap prop for regular spacing.">
+      <DemoSection
+        title="Gap"
+        description="One-off extra space. Prefer the gap prop for regular spacing."
+      >
         <Stack gap={Space.S2}>
           <Placeholder>Item</Placeholder>
           <Placeholder>Item</Placeholder>

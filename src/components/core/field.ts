@@ -24,7 +24,13 @@ type FieldControlOptions = {
  * Merges the surrounding `Field` (if any) into a control's own props:
  * id, label id, aria-describedby, invalid, required and disabled. Own props win.
  */
-export function useFieldControl({ id, invalid, required, disabled, describedBy }: FieldControlOptions) {
+export function useFieldControl({
+  id,
+  invalid,
+  required,
+  disabled,
+  describedBy,
+}: FieldControlOptions) {
   const field = useContext(FieldContext);
   return {
     id: id ?? field?.id,

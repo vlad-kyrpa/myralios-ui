@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import tone from '../core/tone.module.css';
-import { cx, Tone, type IconSlotProps, type ToneProps } from '../core';
+import { combine, Tone, type IconSlotProps, type ToneProps } from '../core';
 import styles from './Alert.module.css';
 
 /** `icon` is shown before the content, usually an Icon. */
@@ -36,7 +36,7 @@ export function Alert({
   return (
     <div
       role={urgent ? 'alert' : 'status'}
-      className={cx(styles.alert, tone[toneValue], className)}
+      className={combine(styles.alert, tone[toneValue], className)}
       {...rest}
     >
       {icon && <span className={styles.icon}>{icon}</span>}
@@ -46,9 +46,19 @@ export function Alert({
         {action && <div className={styles.action}>{action}</div>}
       </div>
       {onDismiss && (
-        <button type="button" className={styles.dismiss} aria-label={dismissLabel} onClick={onDismiss}>
+        <button
+          type="button"
+          className={styles.dismiss}
+          aria-label={dismissLabel}
+          onClick={onDismiss}
+        >
           <svg viewBox="0 0 16 16" aria-hidden>
-            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path
+              d="M4 4l8 8M12 4l-8 8"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
           </svg>
         </button>
       )}

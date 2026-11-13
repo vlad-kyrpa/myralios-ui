@@ -21,7 +21,5 @@ export function Divider({ orientation = Axis.Horizontal, space = Space.S0 }: Div
     );
   }
 
-  return (
-    <hr style={{ alignSelf: 'stretch', border: 0, borderTop: line, marginBlock: margin }} />
-  );
+  return <hr style={{ alignSelf: 'stretch', border: 0, borderTop: line, marginBlock: margin }} />;
 }

@@ -3,7 +3,7 @@ import { Align, Justify, TextTone, type Space } from './enums';
 import type { SpacingProps, TextStyleProps } from './types';
 
 /** Joins class names, skipping falsy values. */
-export function cx(...classes: Array<string | false | null | undefined>): string {
+export function combine(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(' ');
 }
 
@@ -13,8 +13,20 @@ export function spaceVar(step: Space): string {
 }
 
 const SPACING_KEYS = [
-  'p', 'px', 'py', 'pt', 'pr', 'pb', 'pl',
-  'm', 'mx', 'my', 'mt', 'mr', 'mb', 'ml',
+  'p',
+  'px',
+  'py',
+  'pt',
+  'pr',
+  'pb',
+  'pl',
+  'm',
+  'mx',
+  'my',
+  'mt',
+  'mr',
+  'mb',
+  'ml',
 ] as const satisfies ReadonlyArray<keyof SpacingProps>;
 
 function firstSpace(...values: Array<Space | undefined>): string | undefined {
