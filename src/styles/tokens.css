@@ -1,15 +1,57 @@
 /*
- * Myralios UI — design tokens.
+ * Myralios UI — design tokens. Theme: "Industrial" (dark first, mono, compact, flat).
  * The single place to change the look of every component.
  * Copy this file into any project first; every component reads from these variables.
  * Variable names are unprefixed (--space-4, --color-primary); rename here if they clash with a host project.
  *
  * Colors use light-dark(<light>, <dark>): the theme follows the OS by default.
  * Force a theme with <html data-theme="light"> or <html data-theme="dark">.
+ * Dark is the primary design. Neutrals are plain black/white with a slight warm tint, never blue.
+ *
+ * Font: Sometype Mono (Google Fonts) must be loaded by the app, e.g. in index.html:
+ * <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
  */
 
 :root {
   color-scheme: light dark;
+
+  /* ---------- Signal: the one accent color (primary buttons, focus, selection, links) ----------
+   * Change it here per project. Presets (light, dark):
+   *   warm gray #48473f, #cbc9bf   (default)
+   *   birch   #2b7163, #86c4b5
+   *   cyan    #1f6688, #74b6d8
+   *   orange  #b3420f, #f07038
+   *   yellow  #7d6000, #f0cf4a
+   *   lilac   #5a429e, #b4a1ec
+   */
+  --signal: light-dark(#48473f, #cbc9bf);
+  --signal-hover: light-dark(#33322c, #e0ded5);
+
+  /* ---------- Neutrals (raw): near-black and near-white, slightly warm ---------- */
+  --charcoal: #121211;
+  --paper: #fbfaf6;
+
+  /* ---------- Pastels (raw) ----------
+   * Dark mode: readable as text/icon colors on charcoal, and as faint tints.
+   * Light mode: used as fills behind dark text; the darker "ink" versions are for text.
+   */
+  --pastel-sage: #a6d897;
+  --pastel-blue: #92c8f0;
+  --pastel-butter: #f4d870;
+  --pastel-peach: #f9a07f;
+  --pastel-lilac: #c3aaf0;
+
+  --pastel-sage-fill: #d3ecc9;
+  --pastel-blue-fill: #cfe6f8;
+  --pastel-butter-fill: #f8e7a0;
+  --pastel-peach-fill: #fbd0bf;
+  --pastel-lilac-fill: #e2d8f8;
+
+  --ink-sage: #346528;
+  --ink-blue: #1f5a85;
+  --ink-butter: #715400;
+  --ink-peach: #9a3216;
+  --ink-lilac: #54409a;
 
   /* ---------- Spacing scale (4px base) ---------- */
   --space-0: 0;
@@ -26,73 +68,100 @@
   --space-11: 5rem; /* 80px */
   --space-12: 6rem; /* 96px */
 
-  /* ---------- Typography ---------- */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  /* ---------- Typography: monospace everywhere ---------- */
+  --font-mono: 'Sometype Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  --font-sans: var(--font-mono);
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
+  /* Type scale */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-md: 1rem; /* 16px — also the minimum for inputs on iOS (no zoom) */
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
   --text-3xl: 2rem;
   --text-4xl: 2.5rem;
 
+  /* Sometype Mono is a variable font (400–700), so every weight is real */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
 
-  --leading-tight: 1.2;
-  --leading-normal: 1.5;
+  --leading-tight: 1.15;
+  --leading-normal: 1.45;
 
-  /* ---------- Shape ---------- */
+  /* ---------- Shape: almost square ---------- */
   --radius-none: 0;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-full: 9999px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-full: 2px; /* "pill" shapes (badges, switches) stay square too; true circles use 50% */
 
   --border-width: 1px;
 
   /* ---------- Colors ---------- */
-  --color-bg: light-dark(#ffffff, #121418);
-  --color-surface: light-dark(#f5f6f8, #1c1f25);
-  --color-text: light-dark(#1a1d23, #e8eaed);
-  --color-text-muted: light-dark(#5c6370, #9aa0aa);
-  --color-border: light-dark(#d9dce1, #2e323a);
-  --color-border-strong: light-dark(#b3b9c2, #4a505b);
-  --color-skeleton: light-dark(#e7e9ed, #262a31);
+  --color-bg: light-dark(var(--paper), var(--charcoal));
+  --color-surface: light-dark(#f0efe9, #1c1c1a);
+  --color-text: light-dark(#121211, #f3f2ec);
+  --color-text-muted: light-dark(#55544d, #a8a69d);
+  --color-border: light-dark(#d5d3ca, #383732);
+  --color-border-strong: light-dark(#9d9b90, #5c5b54);
+  --color-skeleton: light-dark(#e7e6df, #262623);
 
-  --color-primary: light-dark(#4f46e5, #818cf8);
-  --color-primary-hover: light-dark(#4338ca, #a5b4fc);
-  --color-info: light-dark(#0369a1, #38bdf8);
-  --color-success: light-dark(#15803d, #4ade80);
-  --color-warning: light-dark(#b45309, #fbbf24);
-  --color-danger: light-dark(#dc2626, #f87171);
-  --color-danger-hover: light-dark(#b91c1c, #fca5a5);
+  --color-primary: var(--signal);
+  --color-primary-hover: var(--signal-hover);
+  --color-info: light-dark(var(--ink-blue), var(--pastel-blue));
+  --color-success: light-dark(var(--ink-sage), var(--pastel-sage));
+  --color-warning: light-dark(var(--ink-butter), var(--pastel-butter));
+  --color-danger: light-dark(var(--ink-peach), var(--pastel-peach));
+  --color-danger-hover: light-dark(#7a250f, #fbbfa8);
+  --color-lilac: light-dark(var(--ink-lilac), var(--pastel-lilac)); /* categories, tags */
 
   /* Text/icon color on top of a solid accent background (primary, danger…) */
-  --color-on-accent: light-dark(#ffffff, #11131a);
+  --color-on-accent: light-dark(var(--paper), var(--charcoal));
 
-  /* Tinted backgrounds for alerts, badges, etc. */
-  --color-primary-subtle: color-mix(in srgb, var(--color-primary) 14%, var(--color-bg));
-  --color-info-subtle: color-mix(in srgb, var(--color-info) 14%, var(--color-bg));
-  --color-success-subtle: color-mix(in srgb, var(--color-success) 14%, var(--color-bg));
-  --color-warning-subtle: color-mix(in srgb, var(--color-warning) 14%, var(--color-bg));
-  --color-danger-subtle: color-mix(in srgb, var(--color-danger) 14%, var(--color-bg));
+  /* Tinted backgrounds for alerts, badges, etc.: pastel fills on white, faint tints on charcoal */
+  --color-primary-subtle: color-mix(in srgb, var(--signal) 16%, var(--color-bg));
+  --color-info-subtle: light-dark(
+    var(--pastel-blue-fill),
+    color-mix(in srgb, var(--pastel-blue) 14%, var(--charcoal))
+  );
+  --color-success-subtle: light-dark(
+    var(--pastel-sage-fill),
+    color-mix(in srgb, var(--pastel-sage) 14%, var(--charcoal))
+  );
+  --color-warning-subtle: light-dark(
+    var(--pastel-butter-fill),
+    color-mix(in srgb, var(--pastel-butter) 14%, var(--charcoal))
+  );
+  --color-danger-subtle: light-dark(
+    var(--pastel-peach-fill),
+    color-mix(in srgb, var(--pastel-peach) 14%, var(--charcoal))
+  );
+  --color-lilac-subtle: light-dark(
+    var(--pastel-lilac-fill),
+    color-mix(in srgb, var(--pastel-lilac) 14%, var(--charcoal))
+  );
 
-  --color-focus: light-dark(#6366f1, #a5b4fc);
-  --color-focus-ring: color-mix(in srgb, var(--color-focus) 35%, transparent);
+  --color-focus: var(--signal);
+  --color-focus-ring: color-mix(in srgb, var(--signal) 35%, transparent);
 
   /* Dims the page behind a modal */
-  --color-backdrop: light-dark(rgb(15 17 21 / 0.45), rgb(0 0 0 / 0.65));
+  --color-backdrop: light-dark(rgb(43 42 39 / 0.45), rgb(0 0 0 / 0.6));
 
-  /* ---------- Controls (buttons, inputs, selects) ---------- */
+  /* ---------- Page background: faint blueprint grid ---------- */
+  --grid-minor: 8px;
+  --grid-major: 40px;
+  --color-grid-minor: color-mix(in srgb, var(--color-text) 1.5%, transparent);
+  --color-grid-major: color-mix(in srgb, var(--color-text) 3%, transparent);
+
+  /* ---------- Controls (buttons, inputs, selects) ----------
+   * Compact, but md/lg stay thumb-sized (40px+) for mobile.
+   */
   --control-height-sm: 2rem;
   --control-height-md: 2.5rem;
-  --control-height-lg: 3rem;
+  --control-height-lg: 2.75rem;
 
   --icon-size-sm: 1rem;
   --icon-size-md: 1.25rem;
@@ -107,12 +176,12 @@
   --modal-width-md: 560px;
   --modal-width-lg: 800px;
 
-  /* ---------- Motion & elevation ---------- */
+  /* ---------- Motion & elevation: flat, no shadows ---------- */
   --duration-fast: 120ms;
-  --duration-normal: 200ms;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
-  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 16px 48px rgb(0 0 0 / 0.2);
+  --duration-normal: 180ms;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
 }
 
 :root[data-theme='light'] {

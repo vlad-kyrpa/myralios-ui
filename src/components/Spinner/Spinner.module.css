@@ -7,7 +7,7 @@
   height: var(--spinner-size);
   border: var(--spinner-stroke) solid currentColor;
   border-right-color: transparent;
-  border-radius: var(--radius-full);
+  border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
 

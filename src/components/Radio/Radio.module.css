@@ -9,7 +9,7 @@
   height: 1.125rem;
   margin: calc((1lh - 1.125rem) / 2) 0 0;
   border: var(--border-width) solid var(--color-border-strong);
-  border-radius: var(--radius-full);
+  border-radius: 50%;
   background: var(--color-bg);
   cursor: inherit;
   transition:
@@ -21,7 +21,7 @@
   content: '';
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: var(--radius-full);
+  border-radius: 50%;
   background: var(--color-on-accent);
   transform: scale(0);
   transition: transform var(--duration-fast) ease;

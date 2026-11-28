@@ -24,7 +24,18 @@ html {
 
 body {
   min-height: 100vh;
-  background: var(--color-bg);
+  background-color: var(--color-bg);
+  /* Faint blueprint grid (tokens: --grid-*); surfaces on top of it stay solid */
+  background-image:
+    linear-gradient(var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--color-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid-minor) 1px, transparent 1px);
+  background-size:
+    var(--grid-major) var(--grid-major),
+    var(--grid-major) var(--grid-major),
+    var(--grid-minor) var(--grid-minor),
+    var(--grid-minor) var(--grid-minor);
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: var(--text-md);

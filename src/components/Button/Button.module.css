@@ -128,7 +128,7 @@
   height: 1.1em;
   border: 2px solid currentColor;
   border-right-color: transparent;
-  border-radius: var(--radius-full);
+  border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
 

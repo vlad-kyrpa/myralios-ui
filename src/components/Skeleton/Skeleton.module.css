@@ -13,7 +13,7 @@
 }
 
 .circle {
-  border-radius: var(--radius-full);
+  border-radius: 50%;
 }
 
 .lines {
