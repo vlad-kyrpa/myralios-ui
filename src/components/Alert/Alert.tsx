@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import tone from '../core/tone.module.css';
-import { combine, Tone, type IconSlotProps, type ToneProps } from '../core';
+import { combine, IconName, IconSvg, Tone, type IconSlotProps, type ToneProps } from '../core';
 import styles from './Alert.module.css';
 
 /** `icon` is shown before the content, usually an Icon. */
@@ -52,14 +52,7 @@ export function Alert({
           aria-label={dismissLabel}
           onClick={onDismiss}
         >
-          <svg viewBox="0 0 16 16" aria-hidden>
-            <path
-              d="M4 4l8 8M12 4l-8 8"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
+          <IconSvg name={IconName.Close} />
         </button>
       )}
     </div>

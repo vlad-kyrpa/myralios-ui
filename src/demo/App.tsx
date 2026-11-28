@@ -19,6 +19,7 @@ import { ActionsPage } from './pages/ActionsPage';
 import { DataDisplayPage } from './pages/DataDisplayPage';
 import { FeedbackPage } from './pages/FeedbackPage';
 import { FormsPage } from './pages/FormsPage';
+import { IconsPage } from './pages/IconsPage';
 import { LayoutPage } from './pages/LayoutPage';
 import { TypographyPage } from './pages/TypographyPage';
 
@@ -43,6 +44,7 @@ const pages: Page[] = [
   },
   { title: 'Data display', components: 'List · Badge · Icon', Component: DataDisplayPage },
   { title: 'Feedback', components: 'Alert · Spinner · Skeleton', Component: FeedbackPage },
+  { title: 'Icons', components: 'Icon registry · IconProvider', Component: IconsPage },
 ];
 
 type Theme = 'system' | 'light' | 'dark';

@@ -4,6 +4,7 @@ import {
   Button,
   ButtonVariant,
   Icon,
+  IconName,
   Inline,
   Size,
   Skeleton,
@@ -16,7 +17,6 @@ import {
   Tone,
 } from '../../components';
 import { DemoSection } from '../DemoSection';
-import { CheckIcon, InfoIcon, WarningIcon } from '../icons';
 
 /** Demo of Alert, Spinner and Skeleton. */
 export function FeedbackPage() {
@@ -29,34 +29,15 @@ export function FeedbackPage() {
         description="Tones, optional title, icon, action and dismiss button."
       >
         <Stack gap={Space.S3}>
-          <Alert
-            tone={Tone.Info}
-            icon={
-              <Icon>
-                <InfoIcon />
-              </Icon>
-            }
-            title="Heads up"
-          >
+          <Alert tone={Tone.Info} icon={<Icon name={IconName.Info} />} title="Heads up">
             A new version is available.
           </Alert>
-          <Alert
-            tone={Tone.Success}
-            icon={
-              <Icon>
-                <CheckIcon />
-              </Icon>
-            }
-          >
+          <Alert tone={Tone.Success} icon={<Icon name={IconName.CheckCircle} />}>
             Your changes have been saved.
           </Alert>
           <Alert
             tone={Tone.Warning}
-            icon={
-              <Icon>
-                <WarningIcon />
-              </Icon>
-            }
+            icon={<Icon name={IconName.Warning} />}
             title="Storage almost full"
             action={
               <Button size={Size.Sm} variant={ButtonVariant.Secondary}>

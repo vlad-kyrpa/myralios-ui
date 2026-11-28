@@ -3,6 +3,7 @@ import {
   Button,
   ButtonVariant,
   Icon,
+  IconName,
   IconButton,
   Inline,
   Size,
@@ -10,7 +11,6 @@ import {
   Stack,
 } from '../../components';
 import { DemoSection } from '../DemoSection';
-import { ArrowRightIcon, PlusIcon, SettingsIcon, TrashIcon } from '../icons';
 
 /** Demo of Button and IconButton. */
 export function ActionsPage() {
@@ -42,32 +42,16 @@ export function ActionsPage() {
 
       <DemoSection title="With icons">
         <Inline gap={Space.S3}>
-          <Button
-            leading={
-              <Icon size={Size.Sm}>
-                <PlusIcon />
-              </Icon>
-            }
-          >
-            New item
-          </Button>
+          <Button leading={<Icon name={IconName.Plus} size={Size.Sm} />}>New item</Button>
           <Button
             variant={ButtonVariant.Secondary}
-            trailing={
-              <Icon size={Size.Sm}>
-                <ArrowRightIcon />
-              </Icon>
-            }
+            trailing={<Icon name={IconName.ArrowRight} size={Size.Sm} />}
           >
             Continue
           </Button>
           <Button
             variant={ButtonVariant.Danger}
-            leading={
-              <Icon size={Size.Sm}>
-                <TrashIcon />
-              </Icon>
-            }
+            leading={<Icon name={IconName.Trash} size={Size.Sm} />}
           >
             Delete
           </Button>
@@ -99,39 +83,23 @@ export function ActionsPage() {
           <IconButton
             size={Size.Sm}
             label="Add"
-            icon={
-              <Icon size={Size.Sm}>
-                <PlusIcon />
-              </Icon>
-            }
+            icon={<Icon name={IconName.Plus} size={Size.Sm} />}
           />
           <IconButton
             label="Settings"
             variant={ButtonVariant.Secondary}
-            icon={
-              <Icon>
-                <SettingsIcon />
-              </Icon>
-            }
+            icon={<Icon name={IconName.Settings} />}
           />
           <IconButton
             label="Settings"
             variant={ButtonVariant.Ghost}
-            icon={
-              <Icon>
-                <SettingsIcon />
-              </Icon>
-            }
+            icon={<Icon name={IconName.Settings} />}
           />
           <IconButton
             size={Size.Lg}
             label="Delete"
             variant={ButtonVariant.Danger}
-            icon={
-              <Icon size={Size.Lg}>
-                <TrashIcon />
-              </Icon>
-            }
+            icon={<Icon name={IconName.Trash} size={Size.Lg} />}
           />
         </Inline>
       </DemoSection>

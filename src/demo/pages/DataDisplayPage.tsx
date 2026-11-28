@@ -4,6 +4,7 @@ import {
   BadgeVariant,
   ButtonVariant,
   Icon,
+  IconName,
   IconButton,
   Inline,
   List,
@@ -16,10 +17,8 @@ import {
   Tone,
 } from '../../components';
 import { DemoSection } from '../DemoSection';
-import { CheckIcon, InfoIcon, MailIcon, SettingsIcon, TrashIcon, WarningIcon } from '../icons';
 
 const tones = Object.values(Tone);
-
 const invoices = [
   { id: 'INV-001', customer: 'Acme Corp', status: Tone.Success, label: 'Paid' },
   { id: 'INV-002', customer: 'Globex', status: Tone.Warning, label: 'Pending' },
@@ -35,11 +34,7 @@ export function DataDisplayPage() {
           {invoices.map((inv) => (
             <List.Item
               key={inv.id}
-              leading={
-                <Icon tone={TextTone.Muted}>
-                  <MailIcon />
-                </Icon>
-              }
+              leading={<Icon name={IconName.Mail} tone={TextTone.Muted} />}
               trailing={
                 <Inline gap={Space.S3} wrap={false}>
                   <Badge tone={inv.status}>{inv.label}</Badge>
@@ -47,11 +42,7 @@ export function DataDisplayPage() {
                     size={Size.Sm}
                     variant={ButtonVariant.Ghost}
                     label={`Delete ${inv.id}`}
-                    icon={
-                      <Icon size={Size.Sm}>
-                        <TrashIcon />
-                      </Icon>
-                    }
+                    icon={<Icon name={IconName.Trash} size={Size.Sm} />}
                   />
                 </Inline>
               }
@@ -128,29 +119,15 @@ export function DataDisplayPage() {
       >
         <Inline gap={Space.S6}>
           <Inline gap={Space.S3}>
-            <Icon size={Size.Sm}>
-              <SettingsIcon />
-            </Icon>
-            <Icon size={Size.Md}>
-              <SettingsIcon />
-            </Icon>
-            <Icon size={Size.Lg}>
-              <SettingsIcon />
-            </Icon>
+            <Icon name={IconName.Settings} size={Size.Sm} />
+            <Icon name={IconName.Settings} size={Size.Md} />
+            <Icon name={IconName.Settings} size={Size.Lg} />
           </Inline>
           <Inline gap={Space.S3}>
-            <Icon tone={TextTone.Info} label="Info">
-              <InfoIcon />
-            </Icon>
-            <Icon tone={TextTone.Success} label="Done">
-              <CheckIcon />
-            </Icon>
-            <Icon tone={TextTone.Warning} label="Warning">
-              <WarningIcon />
-            </Icon>
-            <Icon tone={TextTone.Danger} label="Delete">
-              <TrashIcon />
-            </Icon>
+            <Icon name={IconName.Info} tone={TextTone.Info} label="Info" />
+            <Icon name={IconName.CheckCircle} tone={TextTone.Success} label="Done" />
+            <Icon name={IconName.Warning} tone={TextTone.Warning} label="Warning" />
+            <Icon name={IconName.Trash} tone={TextTone.Danger} label="Delete" />
           </Inline>
         </Inline>
       </DemoSection>

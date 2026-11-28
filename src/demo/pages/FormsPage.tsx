@@ -6,6 +6,7 @@ import {
   Field,
   Grid,
   Icon,
+  IconName,
   Inline,
   Input,
   Justify,
@@ -21,7 +22,6 @@ import {
   Textarea,
 } from '../../components';
 import { DemoSection } from '../DemoSection';
-import { MailIcon, SearchIcon } from '../icons';
 
 /** Demo of the form components, plus a small composed form. */
 export function FormsPage() {
@@ -42,11 +42,7 @@ export function FormsPage() {
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              leading={
-                <Icon size={Size.Sm}>
-                  <MailIcon />
-                </Icon>
-              }
+              leading={<Icon name={IconName.Mail} size={Size.Sm} />}
             />
           </Field>
           <Field label="Country">
@@ -79,11 +75,7 @@ export function FormsPage() {
           <Input
             size={Size.Md}
             placeholder="Medium"
-            leading={
-              <Icon size={Size.Sm}>
-                <SearchIcon />
-              </Icon>
-            }
+            leading={<Icon name={IconName.Search} size={Size.Sm} />}
           />
           <Input
             size={Size.Lg}

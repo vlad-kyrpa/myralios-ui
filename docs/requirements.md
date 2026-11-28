@@ -75,7 +75,7 @@ Compound components (using the dot-notation utility) are marked with their parts
 | --------- | --------------------------------------------------------------- |
 | `List`    | Vertical list with optional dividers. Parts: `List.Item`.       |
 | `Badge`   | Small status label: neutral, primary, success, warning, danger. |
-| `Icon`    | Wrapper that sizes and colors any SVG icon consistently.        |
+| `Icon`    | Sizes and colors an icon from the registry (`name`) or any SVG. |
 
 ### Feedback
 
@@ -84,6 +84,12 @@ Compound components (using the dot-notation utility) are marked with their parts
 | `Alert`    | Inline message: info, success, warning, danger. |
 | `Spinner`  | Loading indicator; sizes.                       |
 | `Skeleton` | Placeholder block shown while content loads.    |
+
+### Icons
+
+- Icons are in-house SVG files in `src/icons/svg/`, compiled by a script into a typed registry (`IconName` enum).
+- The registry is swappable: replace the SVG set at build time, or override icons at runtime with `IconProvider`.
+- Components that draw icons themselves (Select chevron, Alert close) also read them from the registry.
 
 ### v2
 

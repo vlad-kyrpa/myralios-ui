@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
+    "icons": "node scripts/build-icons.js",
+    "icons:check": "node scripts/build-icons.js --check",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

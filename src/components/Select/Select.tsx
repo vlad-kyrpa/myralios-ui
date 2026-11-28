@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef } from 'react';
 import control from '../core/control.module.css';
-import { combine, Size, useFieldControl, type FormControlProps } from '../core';
+import { combine, IconName, IconSvg, Size, useFieldControl, type FormControlProps } from '../core';
 import styles from './Select.module.css';
 
 export type SelectProps = Omit<ComponentPropsWithRef<'select'>, 'size'> &
@@ -61,16 +61,7 @@ export function Select({
         )}
         {children}
       </select>
-      <svg className={styles.chevron} viewBox="0 0 16 16" aria-hidden>
-        <path
-          d="M4 6l4 4 4-4"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <IconSvg name={IconName.ChevronDown} className={styles.chevron} />
     </span>
   );
 }
