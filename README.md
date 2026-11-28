@@ -120,7 +120,7 @@ export function Example() {
 - **Restyle everything:** edit `styles/tokens.css` in the target project (colors, spacing, radius, fonts…).
 - **Icons:** see [Icons](#icons) below.
 - **Pull in a newer version:** copy the folder again and overwrite it. If you edited a component locally, compare the two versions before overwriting.
-- **Next.js App Router:** components that use hooks or context (`Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch`, `Alert`, `Icon`, plus `core/icons.tsx`) need `'use client';` as the first line of their `.tsx` file.
+- **Next.js App Router:** components that use hooks or context (`Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `Radio`, `Switch`, `Alert`, `Icon`, `Modal`, plus `core/icons.tsx`) need `'use client';` as the first line of their `.tsx` file.
 
 ## Icons
 

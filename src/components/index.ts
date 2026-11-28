@@ -39,3 +39,6 @@ export * from './Icon';
 export * from './Alert';
 export * from './Spinner';
 export * from './Skeleton';
+
+// Overlays
+export * from './Modal';

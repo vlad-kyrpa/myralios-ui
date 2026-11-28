@@ -86,6 +86,9 @@
   --color-focus: light-dark(#6366f1, #a5b4fc);
   --color-focus-ring: color-mix(in srgb, var(--color-focus) 35%, transparent);
 
+  /* Dims the page behind a modal */
+  --color-backdrop: light-dark(rgb(15 17 21 / 0.45), rgb(0 0 0 / 0.65));
+
   /* ---------- Controls (buttons, inputs, selects) ---------- */
   --control-height-sm: 2rem;
   --control-height-md: 2.5rem;
@@ -100,11 +103,16 @@
   --container-md: 960px;
   --container-lg: 1200px;
 
+  --modal-width-sm: 400px;
+  --modal-width-md: 560px;
+  --modal-width-lg: 800px;
+
   /* ---------- Motion & elevation ---------- */
   --duration-fast: 120ms;
   --duration-normal: 200ms;
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
   --shadow-md: 0 4px 12px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 16px 48px rgb(0 0 0 / 0.2);
 }
 
 :root[data-theme='light'] {

@@ -85,6 +85,12 @@ Compound components (using the dot-notation utility) are marked with their parts
 | `Spinner`  | Loading indicator; sizes.                       |
 | `Skeleton` | Placeholder block shown while content loads.    |
 
+### Overlays
+
+| Component | Purpose                                                                                                           |
+| --------- | ----------------------------------------------------------------------------------------------------------------- |
+| `Modal`   | Native `<dialog>`: focus trap, Esc, inert page, scroll lock. Parts: `Modal.Header`, `Modal.Body`, `Modal.Footer`. |
+
 ### Icons
 
 - Icons are in-house SVG files in `src/icons/svg/`, compiled by a script into a typed registry (`IconName` enum).

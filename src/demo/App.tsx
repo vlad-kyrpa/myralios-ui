@@ -21,6 +21,7 @@ import { FeedbackPage } from './pages/FeedbackPage';
 import { FormsPage } from './pages/FormsPage';
 import { IconsPage } from './pages/IconsPage';
 import { LayoutPage } from './pages/LayoutPage';
+import { OverlaysPage } from './pages/OverlaysPage';
 import { TypographyPage } from './pages/TypographyPage';
 
 type Page = {
@@ -44,6 +45,7 @@ const pages: Page[] = [
   },
   { title: 'Data display', components: 'List · Badge · Icon', Component: DataDisplayPage },
   { title: 'Feedback', components: 'Alert · Spinner · Skeleton', Component: FeedbackPage },
+  { title: 'Overlays', components: 'Modal', Component: OverlaysPage },
   { title: 'Icons', components: 'Icon registry · IconProvider', Component: IconsPage },
 ];
 
